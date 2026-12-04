@@ -1196,7 +1196,7 @@ class WIMUSim:
 
                 # Update the std parameters based on the current noise
                 self.H.sa[imu_name] = self.H.eta_a[imu_name].std(dim=0)
-                self.H.sg[imu_name] = self.H.eta_a[imu_name].std(dim=0)
+                self.H.sg[imu_name] = self.H.eta_g[imu_name].std(dim=0)
 
             elif mode == "generate":
                 # Generate the noise for acc and gyro based on the std parameter
