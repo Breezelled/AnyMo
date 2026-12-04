@@ -810,11 +810,11 @@ class Optimizer:
             ro_min: torch.Tensor = self.env.P.ro_range_dict[pos_name][:, 0]
             ro_max: torch.Tensor = self.env.P.ro_range_dict[pos_name][:, 1]
             assert all(ro_min < ro_max)
-            lt_min_mask = rp_value < rp_min
-            lt_min_diff = rp_value - rp_min
+            lt_min_mask = ro_value < ro_min
+            lt_min_diff = ro_value - ro_min
 
-            gt_max_mask = rp_value > rp_max
-            gt_max_diff = rp_value - rp_max
+            gt_max_mask = ro_value > ro_max
+            gt_max_diff = ro_value - ro_max
 
             lt_min = torch.where(lt_min_mask, lt_min_diff, 0.0).abs()
             gt_max = torch.where(gt_max_mask, gt_max_diff, 0.0).abs()
